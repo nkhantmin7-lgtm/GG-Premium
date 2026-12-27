@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | GG PREMIUM</title>
+<link rel="stylesheet" href="eachproduct.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+<style>
+  :root {
+    --bg-void: #050608;
+    --bg-surface: #0c0f16;
+    --bg-elevated: #121722;
+    --bg-card: #0f141e;
+    --text-primary: #f5f7fb;
+    --text-secondary: #b2bdd2;
+    --text-muted: #8b99b5;
+    --accent-cyan: #38bdf8;
+    --accent-gold: #f59e0b;
+    --accent-emerald: #34d399;
+    --line-soft: rgba(255, 255, 255, 0.08);
+    --line-accent: rgba(56, 189, 248, 0.28);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+  }
+
+  body.gg-contact-fullpage {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    max-width: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 12% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 12%, rgba(245, 158, 11, 0.11), transparent 58%),
+      radial-gradient(ellipse 70% 55% at 50% 100%, rgba(52, 211, 153, 0.07), transparent 65%),
+      var(--bg-void);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.12rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-shell {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Full-Width Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    background: rgba(5, 6, 8, 0.86);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .topbar-inner {
+    width: 100%;
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 37px;
+  }
+
+  .brand-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 14px var(--accent-cyan);
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  /* Hero Band */
+  .hero-band {
+    width: 100%;
+    border-bottom: 1px solid var(--line-soft);
+    padding: 4.75rem 2.5rem 4rem;
+  }
+
+  .hero-inner {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr);
+    gap: 2.5rem;
+    align-items: stretch;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.09);
+    border: 1px solid var(--line-accent);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-title {
+    margin: 0 0 1.2rem;
+    font-size: clamp(2.45rem, 5vw, 4.1rem);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, var(--accent-cyan), #93c5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-copy {
+    margin: 0 0 1.15rem;
+    color: var(--text-secondary);
+    font-size: 1.22rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.65rem;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--line-accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  /* Reseller Spotlight Card */
+  .reseller-card {
+    background: linear-gradient(165deg, rgba(245, 158, 11, 0.14), rgba(15, 20, 30, 0.97) 58%);
+    border: 1px solid rgba(245, 158, 11, 0.36);
+    border-radius: 20px;
+    padding: 2.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .reseller-pill {
+    align-self: flex-start;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 0.38rem 0.85rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .reseller-card h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.72rem;
+    line-height: 1.2;
+  }
+
+  .reseller-card p {
+    margin: 0 0 1.2rem;
+    color: var(--text-secondary);
+    font-size: 1.14rem;
+  }
+
+  .reseller-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+  }
+
+  .reseller-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .reseller-checks li::before {
+    content: "◆";
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    margin-top: 0.38rem;
+    flex-shrink: 0;
+  }
+
+  /* Direct Channels Band */
+  .content-band {
+    width: 100%;
+    padding: 4.5rem 2.5rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .content-band.alt {
+    background: rgba(12, 15, 22, 0.72);
+  }
+
+  .band-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .band-header h2 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3vw, 2.55rem);
+    letter-spacing: -0.02em;
+  }
+
+  .band-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+  }
+
+  .channels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.65rem;
+  }
+
+  .channel-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .channel-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-accent);
+  }
+
+  .channel-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent-cyan);
+    margin-bottom: 1rem;
+  }
+
+  .channel-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.38rem;
+  }
+
+  .channel-handle {
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin: 0 0 0.65rem;
+    word-break: break-word;
+  }
+
+  .channel-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  .channel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .copy-btn {
+    padding: 0.65rem 1rem;
+    border-radius: 9px;
+    border: 1px solid var(--line-soft);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--line-accent);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  /* Support & Reseller Details */
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.65rem;
+  }
+
+  .support-box {
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    padding: 2.1rem;
+  }
+
+  .support-box h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.45rem;
+    color: var(--text-primary);
+  }
+
+  .support-box p {
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+    font-size: 1.14rem;
+  }
+
+  .support-box ul {
+    margin: 0;
+    padding-left: 1.35rem;
+    display: grid;
+    gap: 0.65rem;
+    color: var(--text-primary);
+    font-size: 1.08rem;
+  }
+
+  /* CTA Band */
+  .cta-band {
+    width: 100%;
+    padding: 4.25rem 2.5rem;
+    background: linear-gradient(180deg, rgba(15, 20, 30, 0.9), rgba(5, 6, 8, 1));
+  }
+
+  .cta-inner {
+    width: 100%;
+    border: 1px solid var(--line-accent);
+    border-radius: 22px;
+    padding: 2.65rem;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(18, 23, 34, 0.95));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cta-inner h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  }
+
+  .cta-inner p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.16rem;
+  }
+
+  .site-footer {
+    margin-top: auto;
+    width: 100%;
+    border-top: 1px solid var(--line-soft);
+    padding: 1.7rem 2.5rem;
+    background: var(--bg-void);
+    color: var(--text-muted);
+    font-size: 1.06rem;
+  }
+
+  .footer-inner {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-inner,
+    .channels-grid,
+    .support-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .topbar-inner,
+    .hero-band,
+    .content-band,
+    .cta-band,
+    .site-footer {
+      padding-left: 1.2rem;
+      padding-right: 1.2rem;
+    }
+
+    .nav-links {
+      gap: 1rem;
+    }
+  }
+</style>
+</head>
+
+<body class="gg-contact-fullpage">
+<div class="page-shell">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="products.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>GG PREMIUM</span>
+      </a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="#channels">Direct Channels</a>
+        <a href="#reseller-program">Resellers</a>
+        <a href="#error-support">Error &amp; Call Support</a>
+        <a href="products.html">Catalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Contact Us • Direct Support &amp; Resellers</span>
+        <h1 class="hero-title">Reach GG PREMIUM, <span>anytime you need help.</span></h1>
+        <p class="hero-copy">
+          Have a question before ordering, need help with a payment slip, or running into
+          an account error? Contact us directly through Telegram, Phone, or Viber—you can
+          call us anytime for fast assistance.
+        </p>
+        <p class="hero-copy">
+          We also <strong>need resellers every time</strong>. Whether you resell AI tools,
+          subscriptions, game diamonds, UC, Robux, or social boosts, message us to get
+          started.
+        </p>
+        <div class="hero-actions">
+          <a href="https://t.me/dreamstillavailable" target="_blank" rel="noopener noreferrer" class="order-btn">Message on Telegram</a>
+          <a href="tel:09751376808" class="btn-ghost"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call 09751376808</a>
+        </div>
+      </div>
+
+      <aside class="reseller-card" id="reseller-program" aria-label="Reseller Program">
+        <div>
+          <span class="reseller-pill">Resellers Wanted • Open Every Time</span>
+          <h2>Partner With Us as a Reseller</h2>
+          <p>
+            We need resellers every time across our digital and gaming catalog. Reach out on
+            Telegram (@dreamstillavailable) or call/Viber 09751376808 to discuss stock,
+            tier pricing, and ongoing orders.
+          </p>
+          <ul class="reseller-checks">
+            <li><strong>Always open:</strong> Reseller inquiries are welcome anytime.</li>
+            <li><strong>Multi-category stock:</strong> Subscriptions, ready accounts with warranty, top-ups &amp; boosts.</li>
+            <li><strong>Direct issue line:</strong> Call us immediately if any account has an error or login problem.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="content-band" id="channels">
+    <div class="band-header">
+      <h2>Direct Contact Channels</h2>
+      <p>Use any channel below for questions, reseller onboarding, or urgent account errors.</p>
+    </div>
+
+    <div class="channels-grid">
+      <article class="channel-card">
+        <div>
+          <div class="channel-icon"><i class="fa-brands fa-telegram" aria-hidden="true"></i></div>
+          <h3>Telegram</h3>
+          <p class="channel-handle">@dreamstillavailable</p>
+          <p>Best for order follow-ups, payment slips, reseller applications, and quick chats.</p>
+        </div>
+        <div class="channel-actions">
+          <a href="https://t.me/dreamstillavailable" target="_blank" rel="noopener noreferrer" class="order-btn">Open Telegram</a>
+          <button type="button" class="copy-btn" data-copy="@dreamstillavailable">Copy Handle</button>
+        </div>
+      </article>
+
+      <article class="channel-card">
+        <div>
+          <div class="channel-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
+          <h3>Phone Number</h3>
+          <p class="channel-handle">09751376808</p>
+          <p>If someone needs to ask any question or an account has some error, you can call us directly.</p>
+        </div>
+        <div class="channel-actions">
+          <a href="tel:09751376808" class="order-btn">Call Now</a>
+          <button type="button" class="copy-btn" data-copy="09751376808">Copy Number</button>
+        </div>
+      </article>
+
+      <article class="channel-card">
+        <div>
+          <div class="channel-icon"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></div>
+          <h3>Viber</h3>
+          <p class="channel-handle">09751376808</p>
+          <p>Message or call on Viber for screenshots, error reports, and reseller coordination.</p>
+        </div>
+        <div class="channel-actions">
+          <a href="viber://chat?number=%2B959751376808" class="order-btn">Open Viber</a>
+          <button type="button" class="copy-btn" data-copy="09751376808">Copy Number</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-band alt" id="error-support">
+    <div class="support-grid">
+      <article class="support-box">
+        <h3>Questions &amp; Account Errors — Call Us</h3>
+        <p>
+          If someone needs to ask any question or an account has some error, they can call
+          us at <strong>09751376808</strong> right away. Having your order details ready
+          helps us check warranty eligibility and resolve issues faster.
+        </p>
+        <ul>
+          <li>Include your product name and selected plan when reporting an error.</li>
+          <li>Keep payment slip screenshots ready for verification.</li>
+          <li>For 2-step login orders, stay online during verification.</li>
+        </ul>
+      </article>
+
+      <article class="support-box">
+        <h3>Resellers Needed Every Time</h3>
+        <p>
+          We are always looking for active resellers. Message
+          <strong>@dreamstillavailable</strong> on Telegram or reach
+          <strong>09751376808</strong> on Phone/Viber whenever you want to start reselling.
+        </p>
+        <ul>
+          <li>Ongoing supply for repeat buyers and communities.</li>
+          <li>Direct channel for urgent customer support and replacements.</li>
+          <li>Clear terms across ready accounts, top-ups, and boosts.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-inner">
+      <div>
+        <h2>Need help right now or want to resell?</h2>
+        <p>Telegram: @dreamstillavailable • Phone &amp; Viber: 09751376808</p>
+      </div>
+      <a href="products.html" class="order-btn">Back To Catalog</a>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <span>GG PREMIUM • Telegram: @dreamstillavailable • Phone/Viber: 09751376808</span>
+      <span>Resellers needed every time • Call us for questions or account errors</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const value = btn.getAttribute("data-copy");
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const original = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = original; }, 1600);
+      } catch (_) {
+        btn.textContent = value;
+      }
+    });
+  });
+</script>
+<script type="module" src="order-system.js"></script>
+</body>
+</html>

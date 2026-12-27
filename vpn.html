@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN Plans | GG PREMIUM</title>
+<link rel="stylesheet" href="eachproduct.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+<style>
+  :root {
+    --bg-black: #000000;
+    --bg-surface: #0a0a0a;
+    --bg-elevated: #141414;
+    --bg-card: #0e0e0e;
+    --text-primary: #ffffff;
+    --text-secondary: #b5b5b5;
+    --text-muted: #808080;
+    --accent-cyan: #38bdf8;
+    --accent-gold: #f59e0b;
+    --accent-emerald: #34d399;
+    --line-soft: rgba(255, 255, 255, 0.1);
+    --line-accent: rgba(56, 189, 248, 0.4);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+  }
+
+  body.gg-vpn-black {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    max-width: none;
+    background: var(--bg-black);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
+    font-size: 1.08rem;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-shell {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Bar (Logo Only - Nav Removed) */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .topbar-inner {
+    width: 100%;
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .brand-mark {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 400;
+    letter-spacing: 0;
+    font-size: 37px;
+  }
+
+  /* Hero */
+  .hero-band {
+    width: 100%;
+    border-bottom: 1px solid var(--line-soft);
+    padding: 4.25rem 2.5rem 3.5rem;
+    background: var(--bg-surface);
+  }
+
+  .hero-inner {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.94rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid var(--line-accent);
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    margin-bottom: 1.15rem;
+  }
+
+  .hero-title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(2.25rem, 4.5vw, 3.6rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-copy {
+    margin: 0;
+    max-width: 680px;
+    color: var(--text-secondary);
+    font-size: 1.14rem;
+  }
+
+  /* Quick Filter Bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+
+  .filter-chip {
+    padding: 0.48rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-soft);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-chip:hover,
+  .filter-chip.active {
+    border-color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--text-primary);
+  }
+
+  /* VPN Cards Grid */
+  .vpn-band {
+    width: 100%;
+    padding: 3.5rem 2.5rem 4.5rem;
+    background: var(--bg-black);
+  }
+
+  .vpn-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.65rem;
+  }
+
+  .vpn-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: 20px;
+    padding: 1.9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .vpn-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+  }
+
+  .vpn-card.featured {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: #111619;
+  }
+
+  .vpn-card.unlimited {
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+
+  .vpn-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .vpn-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .vpn-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  .vpn-card h2 {
+    margin: 0;
+    font-size: 1.36rem;
+    line-height: 1.25;
+  }
+
+  .vpn-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .vpn-card.unlimited .vpn-badge {
+    background: rgba(52, 211, 153, 0.14);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.32);
+  }
+
+  .vpn-card.gaming .vpn-badge {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fde68a;
+    border-color: rgba(245, 158, 11, 0.36);
+  }
+
+  .vpn-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.02rem;
+    line-height: 1.68;
+  }
+
+  .vpn-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-soft);
+    padding: 0.35rem 0.8rem;
+    border-radius: 8px;
+    align-self: flex-start;
+  }
+
+  /* Price List Rows */
+  .price-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-soft);
+  }
+
+  .price-plan {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .price-plan strong {
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+
+  .price-plan span {
+    font-size: 0.94rem;
+    color: var(--accent-cyan);
+    font-weight: 700;
+  }
+
+  .price-row .order-btn {
+    padding: 0.48rem 0.95rem;
+    font-size: 0.92rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    background: var(--accent-cyan);
+    color: #000000;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .price-row .order-btn:hover {
+    background: #7dd3fc;
+  }
+
+  /* Footer */
+  .site-footer {
+    margin-top: auto;
+    width: 100%;
+    border-top: 1px solid var(--line-soft);
+    padding: 1.65rem 2.5rem;
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-size: 1.02rem;
+  }
+
+  .footer-inner {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  @media (max-width: 1180px) {
+    .vpn-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .topbar-inner,
+    .hero-band,
+    .vpn-band,
+    .site-footer {
+      padding-left: 1.2rem;
+      padding-right: 1.2rem;
+    }
+
+    .vpn-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+
+<body class="gg-vpn-black">
+<div class="page-shell">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="products.html" class="brand-mark">GG Premium</a>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">GG Premium • VPN Catalog</span>
+        <h1 class="hero-title">VPN Plans <span>List</span></h1>
+        <p class="hero-copy">
+          We have curated VPN plans tailored to the needs of streamers, gamers, and those who prioritize security—as well as users who wish to connect an unlimited number of devices.
+        </p>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter VPN plans">
+          <button type="button" class="filter-chip active" data-filter="all">All VPN (7)</button>
+          <button type="button" class="filter-chip" data-filter="streaming">Streaming &amp; Simple</button>
+          <button type="button" class="filter-chip" data-filter="gaming">Gaming &amp; Security</button>
+          <button type="button" class="filter-chip" data-filter="unlimited">Unlimited Devices / GB</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="vpn-band">
+    <div class="vpn-grid" id="vpnGrid">
+
+      <!-- 1. Express VPN -->
+      <article class="vpn-card featured" data-category="streaming">
+        <div>
+          <div class="vpn-head">
+            <div class="vpn-title-wrap">
+              <div class="vpn-icon" aria-hidden="true">🌐</div>
+              <h2>Express VPN</h2>
+            </div>
+            <span class="vpn-badge">Fast &amp; Stable</span>
+          </div>
+          <p class="vpn-desc" style="margin-top: 0.9rem;">
+            Connection မြန်ဆန်ပြီး Streaming နဲ့ Browser တွေအတွက် ချောမွေ့စွာ အသုံးပြုနိုင်တဲ့ VPN Plan။
+          </p>
+        </div>
+
+        <span class="vpn-meta">➡️ 1 Device</span>
+
+        <div class="price-list">
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>1 Month</strong>
+              <span>3,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Express VPN" data-plan="1 Device - 1 Month" data-price="3,000 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>2 Months</strong>
+              <span>5,500 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Express VPN" data-plan="1 Device - 2 Months" data-price="5,500 Ks">Order</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Surfshark VPN -->
+      <article class="vpn-card" data-category="gaming">
+        <div>
+          <div class="vpn-head">
+            <div class="vpn-title-wrap">
+              <div class="vpn-icon" aria-hidden="true">🛡</div>
+              <h2>Surfshark VPN</h2>
+            </div>
+            <span class="vpn-badge">Multi-Platform</span>
+          </div>
+          <p class="vpn-desc" style="margin-top: 0.9rem;">
+            Security ကောင်းပြီး ကြာရှည်သုံးချင်သူတွေအတွက် အဆင်ပြေတဲ့ VPN Plan။
+          </p>
+        </div>
+
+        <span class="vpn-meta">➡️ 1 Device</span>
+
+        <div class="price-list">
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>3 Months (Phone)</strong>
+              <span>14,500 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Surfshark VPN" data-plan="1 Device - 3 Months (Phone)" data-price="14,500 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>3 Months (macOS)</strong>
+              <span>17,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Surfshark VPN" data-plan="1 Device - 3 Months (macOS)" data-price="17,000 Ks">Order</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. HMA VPN -->
+      <article class="vpn-card" data-category="streaming">
+        <div>
+          <div class="vpn-head">
+            <div class="vpn-title-wrap">
+              <div class="vpn-icon" aria-hidden="true">🦌</div>
+              <h2>HMA VPN</h2>
+            </div>
+            <span class="vpn-badge">Simple &amp; Reliable</span>
+          </div>
+          <p class="vpn-desc" style="margin-top: 0.9rem;">
+            Android နဲ့ Windows ပေါ်မှာ လွယ်လွယ်ကူကူ ချိတ်ဆက်သုံးနိုင်တဲ့ ဈေးသင့် VPN။
+          </p>
+        </div>
+
+        <span class="vpn-meta">➡️ 1 Device</span>
+
+        <div class="price-list">
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>1 Month (Android)</strong>
+              <span>3,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="HMA VPN" data-plan="1 Device - 1 Month (Android)" data-price="3,000 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>1 Month (Windows)</strong>
+              <span>5,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="HMA VPN" data-plan="1 Device - 1 Month (Windows)" data-price="5,000 Ks">Order</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. JumpJump VPN -->
+      <article class="vpn-card gaming" data-category="gaming">
+        <div>
+          <div class="vpn-head">
+            <div class="vpn-title-wrap">
+              <div class="vpn-icon" aria-hidden="true">⚡️</div>
+              <h2>JumpJump VPN</h2>
+            </div>
+            <span class="vpn-badge">Gaming Route</span>
+          </div>
+          <p class="vpn-desc" style="margin-top: 0.9rem;">
+            Gaming နဲ့ Route တည်ငြိမ်မှုကို ဦးစားပေးသူတွေအတွက် 1 လစာ Package များ။
+          </p>
+        </div>
+
+        <span class="vpn-meta">➡️ 1 Month</span>
+
+        <div class="price-list">
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>1 Device</strong>
+              <span>16,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="JumpJump VPN" data-plan="1 Month - 1 Device" data-price="16,000 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>2 Devices</strong>
+              <span>28,500 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="JumpJump VPN" data-plan="1 Month - 2 Devices" data-price="28,500 Ks">Order</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Hiddify VPN -->
+      <article class="vpn-card unlimited" data-category="unlimited">
+        <div>
+          <div class="vpn-head">
+            <div class="vpn-title-wrap">
+              <div class="vpn-icon" aria-hidden="true">🛰</div>
+              <h2>Hiddify VPN</h2>
+            </div>
+            <span class="vpn-badge">Unlimited Devices</span>
+          </div>
+          <p class="vpn-desc" style="margin-top: 0.9rem;">
+            Device အရေအတွက် အကန့်အသတ်မရှိ ချိတ်ဆက်နိုင်ပြီး Data Quota အလိုက် ရွေးချယ်နိုင်တဲ့ Plan။
+          </p>
+        </div>
+
+        <span class="vpn-meta">➡️ 1 Month (Unlimited Devices)</span>
+
+        <div class="price-list">
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>100 GB</strong>
+              <span>12,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Hiddify VPN" data-plan="1 Month Unlimited Devices - 100 GB" data-price="12,000 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>150 GB</strong>
+              <span>15,500 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Hiddify VPN" data-plan="1 Month Unlimited Devices - 150 GB" data-price="15,500 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>200 GB</strong>
+              <span>20,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Hiddify VPN" data-plan="1 Month Unlimited Devices - 200 GB" data-price="20,000 Ks">Order</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. V2Ray VPN -->
+      <article class="vpn-card unlimited" data-category="unlimited">
+        <div>
+          <div class="vpn-head">
+            <div class="vpn-title-wrap">
+              <div class="vpn-icon" aria-hidden="true">🔌</div>
+              <h2>V2Ray VPN</h2>
+            </div>
+            <span class="vpn-badge">Unlimited Devices</span>
+          </div>
+          <p class="vpn-desc" style="margin-top: 0.9rem;">
+            Line အမျိုးမျိုးနဲ့ အသုံးပြုရလွယ်ကူပြီး Data Package အလိုက် ဝယ်ယူနိုင်တဲ့ Plan။
+          </p>
+        </div>
+
+        <span class="vpn-meta">➡️ 1 Month (Unlimited Devices)</span>
+
+        <div class="price-list">
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>100 GB</strong>
+              <span>12,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="V2Ray VPN" data-plan="1 Month Unlimited Devices - 100 GB" data-price="12,000 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>150 GB</strong>
+              <span>15,500 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="V2Ray VPN" data-plan="1 Month Unlimited Devices - 150 GB" data-price="15,500 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>200 GB</strong>
+              <span>20,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="V2Ray VPN" data-plan="1 Month Unlimited Devices - 200 GB" data-price="20,000 Ks">Order</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Outline VPN (US Region) -->
+      <article class="vpn-card unlimited" data-category="unlimited">
+        <div>
+          <div class="vpn-head">
+            <div class="vpn-title-wrap">
+              <div class="vpn-icon" aria-hidden="true">🇺🇸</div>
+              <h2>Outline VPN (US Region)</h2>
+            </div>
+            <span class="vpn-badge">Unlimited GB</span>
+          </div>
+          <p class="vpn-desc" style="margin-top: 0.9rem;">
+            1 Device / 1 Month အတွက် Data အကန့်အသတ်မရှိ သုံးနိုင်မယ့် US Server Plan။
+          </p>
+        </div>
+
+        <span class="vpn-meta">➡️ 1 Device (Unlimited GB)</span>
+
+        <div class="price-list">
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>1 Month</strong>
+              <span>8,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Outline VPN (US Region)" data-plan="1 Device Unlimited GB - 1 Month" data-price="8,000 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>2 Months</strong>
+              <span>13,500 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Outline VPN (US Region)" data-plan="1 Device Unlimited GB - 2 Months" data-price="13,500 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>3 Months</strong>
+              <span>18,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Outline VPN (US Region)" data-plan="1 Device Unlimited GB - 3 Months" data-price="18,000 Ks">Order</a>
+          </div>
+          <div class="price-row">
+            <div class="price-plan">
+              <strong>4 Months</strong>
+              <span>23,000 Ks</span>
+            </div>
+            <a href="#" class="order-btn" data-product="Outline VPN (US Region)" data-plan="1 Device Unlimited GB - 4 Months" data-price="23,000 Ks">Order</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <span>GG Premium • Telegram: @dreamstillavailable • Phone &amp; Viber: 09751376808</span>
+      <span>Order before choosing your device &amp; region carefully</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const filterButtons = document.querySelectorAll(".filter-chip");
+  const vpnCards = document.querySelectorAll(".vpn-card");
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const filter = btn.getAttribute("data-filter");
+      vpnCards.forEach((card) => {
+        const category = card.getAttribute("data-category");
+        card.style.display = (filter === "all" || category === filter) ? "" : "none";
+      });
+    });
+  });
+</script>
+<script type="module" src="order-system.js"></script>
+</body>
+</html>

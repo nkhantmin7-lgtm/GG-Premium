@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services &amp; Terms | GG PREMIUM</title>
+<link rel="stylesheet" href="eachproduct.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+<style>
+  :root {
+    --bg-void: #050608;
+    --bg-surface: #0c0f16;
+    --bg-elevated: #121722;
+    --bg-card: #0f141e;
+    --text-primary: #f5f7fb;
+    --text-secondary: #b2bdd2;
+    --text-muted: #8b99b5;
+    --accent-cyan: #38bdf8;
+    --accent-gold: #f59e0b;
+    --accent-emerald: #34d399;
+    --accent-rose: #fb7185;
+    --line-soft: rgba(255, 255, 255, 0.08);
+    --line-accent: rgba(56, 189, 248, 0.28);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+  }
+
+  body.gg-services-fullpage {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    max-width: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 14% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 12%, rgba(245, 158, 11, 0.11), transparent 58%),
+      radial-gradient(ellipse 70% 55% at 50% 100%, rgba(52, 211, 153, 0.07), transparent 65%),
+      var(--bg-void);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.12rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-shell {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Sticky Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    background: rgba(5, 6, 8, 0.86);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .topbar-inner {
+    width: 100%;
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 37px;
+  }
+
+  .brand-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 14px var(--accent-cyan);
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--accent-cyan);
+  }
+
+  /* Hero Band */
+  .hero-band {
+    width: 100%;
+    border-bottom: 1px solid var(--line-soft);
+    padding: 4.75rem 2.5rem 4rem;
+  }
+
+  .hero-inner {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(340px, 1fr);
+    gap: 2.5rem;
+    align-items: stretch;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.09);
+    border: 1px solid var(--line-accent);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-title {
+    margin: 0 0 1.2rem;
+    font-size: clamp(2.45rem, 5vw, 4.1rem);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, var(--accent-cyan), #93c5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-copy {
+    margin: 0 0 1.15rem;
+    color: var(--text-secondary);
+    font-size: 1.22rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.65rem;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--line-accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  /* Fix & Warranty Spotlight Card */
+  .fix-card {
+    background: linear-gradient(165deg, rgba(52, 211, 153, 0.14), rgba(15, 20, 30, 0.97) 58%);
+    border: 1px solid rgba(52, 211, 153, 0.36);
+    border-radius: 20px;
+    padding: 2.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .fix-pill {
+    align-self: flex-start;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #6ee7b7;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    padding: 0.38rem 0.85rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .fix-card h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.72rem;
+    line-height: 1.2;
+  }
+
+  .fix-card p {
+    margin: 0 0 1.2rem;
+    color: var(--text-secondary);
+    font-size: 1.14rem;
+  }
+
+  .fix-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+  }
+
+  .fix-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .fix-checks li::before {
+    content: "✓";
+    color: var(--accent-emerald);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Sections */
+  .content-band {
+    width: 100%;
+    padding: 4.5rem 2.5rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .content-band.alt {
+    background: rgba(12, 15, 22, 0.72);
+  }
+
+  .band-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .band-header h2 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3vw, 2.55rem);
+    letter-spacing: -0.02em;
+  }
+
+  .band-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.65rem;
+  }
+
+  .service-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    padding: 2.05rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-accent);
+  }
+
+  .service-card.warn {
+    border-color: rgba(251, 113, 133, 0.34);
+  }
+
+  .service-card.gold {
+    border-color: rgba(245, 158, 11, 0.34);
+  }
+
+  .service-card.emerald {
+    border-color: rgba(52, 211, 153, 0.34);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.78rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .service-card.gold .badge {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fde68a;
+    border-color: rgba(245, 158, 11, 0.36);
+  }
+
+  .service-card.warn .badge {
+    background: rgba(251, 113, 133, 0.16);
+    color: #fda4af;
+    border-color: rgba(251, 113, 133, 0.36);
+  }
+
+  .service-card.emerald .badge {
+    background: rgba(52, 211, 153, 0.16);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.36);
+  }
+
+  .service-card h3 {
+    margin: 0 0 0.65rem;
+    font-size: 1.42rem;
+  }
+
+  .service-card p {
+    margin: 0 0 0.9rem;
+    color: var(--text-secondary);
+    font-size: 1.12rem;
+  }
+
+  .service-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Checklist Strip */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .check-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .check-box h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1.24rem;
+    color: var(--text-primary);
+  }
+
+  .check-box p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.08rem;
+  }
+
+  /* CTA Band */
+  .cta-band {
+    width: 100%;
+    padding: 4.25rem 2.5rem;
+    background: linear-gradient(180deg, rgba(15, 20, 30, 0.9), rgba(5, 6, 8, 1));
+  }
+
+  .cta-inner {
+    width: 100%;
+    border: 1px solid var(--line-accent);
+    border-radius: 22px;
+    padding: 2.65rem;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(18, 23, 34, 0.95));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cta-inner h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  }
+
+  .cta-inner p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.16rem;
+  }
+
+  .site-footer {
+    margin-top: auto;
+    width: 100%;
+    border-top: 1px solid var(--line-soft);
+    padding: 1.7rem 2.5rem;
+    background: var(--bg-void);
+    color: var(--text-muted);
+    font-size: 1.06rem;
+  }
+
+  .footer-inner {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-inner,
+    .service-grid,
+    .checklist-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .topbar-inner,
+    .hero-band,
+    .content-band,
+    .cta-band,
+    .site-footer {
+      padding-left: 1.2rem;
+      padding-right: 1.2rem;
+    }
+
+    .nav-links {
+      gap: 1rem;
+    }
+  }
+</style>
+</head>
+
+<body class="gg-services-fullpage">
+<div class="page-shell">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="products.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>GG PREMIUM</span>
+      </a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="#waiting-invites">Waiting &amp; Invites</a>
+        <a href="#responsibility">Responsibility</a>
+        <a href="#account-fixes">Warranty Fixes</a>
+        <a href="products.html">Catalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Service Rules &amp; Fulfillment Guide</span>
+        <h1 class="hero-title">Clear delivery rules, <span>honest wait times.</span></h1>
+        <p class="hero-copy">
+          At GG PREMIUM, we handle digital subscriptions, invite-based plans, account-login
+          top-ups, and gaming packages. Every order has a waiting time—and whenever we need
+          more time to send an invite code, we will tell you directly instead of leaving
+          you guessing.
+        </p>
+        <p class="hero-copy">
+          Please take a careful look at each product before paying, because some premium
+          tiers are not easy to get right away and some require a VPN to accept an invite.
+        </p>
+        <div class="hero-actions">
+          <a href="products.html" class="order-btn">Browse Catalog</a>
+          <a href="contact.html" class="btn-ghost"><i class="fa-solid fa-headset" aria-hidden="true"></i> Contact Support</a>
+        </div>
+      </div>
+
+      <aside class="fix-card" id="account-fixes" aria-label="Warranty Account Fix Policy">
+        <div>
+          <span class="fix-pill">Warranty Products Only</span>
+          <h2>Account Fixing With Privacy Respect</h2>
+          <p>
+            If a product is covered under <strong>warranty</strong> and you allow us to fix
+            the account by giving your password, we will fully fix the problem without taking
+            any personal privacy.
+          </p>
+          <ul class="fix-checks">
+            <li><strong>Strictly warranty items:</strong> Password-assisted repair applies only to warranty products.</li>
+            <li><strong>Zero privacy harvesting:</strong> We use access strictly to resolve the reported plan or login error.</li>
+            <li><strong>Your permission first:</strong> Nothing is touched without your explicit approval.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="content-band" id="waiting-invites">
+    <div class="band-header">
+      <h2>Core Service Conditions</h2>
+      <p>Read these four rules before submitting your payment slip.</p>
+    </div>
+
+    <div class="service-grid">
+      <article class="service-card gold">
+        <span class="badge">Waiting Time &amp; Invites</span>
+        <h3>Waiting Time &amp; Invite Code Delays</h3>
+        <p>
+          Orders have a waiting time depending on queue load, stock, and activation
+          method. Whenever we need more time to send an invite code, we will tell you
+          upfront.
+        </p>
+      </article>
+
+      <article class="service-card warn">
+        <span class="badge">User-Side Issues</span>
+        <h3>User's Problem = No Refund / No Action</h3>
+        <p>
+          If some problem happens and it is the user's problem—such as wrong ID/server
+          details, ignoring 2-step verification during login, policy misuse, or unsupported
+          device/region actions—we cannot do anything about it.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <span class="badge">Product Inspection</span>
+        <h3>Take a Careful Look on Products</h3>
+        <p>
+          Some premiums cannot be gotten easily due to seat limits, regional locks, or
+          provider restrictions. Check every card's notes, duration, and requirements before
+          ordering.
+        </p>
+      </article>
+
+      <article class="service-card gold">
+        <span class="badge">Region &amp; VPN</span>
+        <h3>VPN Required for Some Invites</h3>
+        <p>
+          Some plans need a VPN to accept an invite properly. If a region mismatch blocks
+          acceptance, connect to the required region and retry before contacting support.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-band alt" id="responsibility">
+    <div class="band-header">
+      <h2>Before You Order Checklist</h2>
+      <p>Quick habits that prevent delays and avoidable errors.</p>
+    </div>
+
+    <div class="checklist-grid">
+      <article class="check-box">
+        <h3>1. Verify Tier &amp; Stock</h3>
+        <p>Confirm whether the item is Ready Acc, Own Mail, Invite, or Game ID top-up, and expect natural waiting times.</p>
+      </article>
+
+      <article class="check-box">
+        <h3>2. Prepare VPN &amp; Login Info</h3>
+        <p>Have a VPN ready for invite-based premiums and stay online for OTP/2-step prompts on login orders.</p>
+      </article>
+
+      <article class="check-box">
+        <h3>3. Check Warranty Status</h3>
+        <p>Only warranty products qualify for password-assisted account fixing; non-warranty items follow their stated limits.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-inner">
+      <div>
+        <h2>Questions about waiting times or an invite?</h2>
+        <p>Telegram: @dreamstillavailable • Call or Viber: 09751376808</p>
+      </div>
+      <a href="contact.html" class="order-btn">Go To Contact Us</a>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <span>GG PREMIUM • Waiting times apply • Extra invite delays communicated directly</span>
+      <span>Warranty-only account fixes • User-side issues cannot be covered</span>
+    </div>
+  </footer>
+
+</div>
+
+<script type="module" src="order-system.js"></script>
+</body>
+</html>

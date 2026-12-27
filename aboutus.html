@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | GG PREMIUM</title>
+<link rel="stylesheet" href="eachproduct.css">
+<style>
+  :root {
+    --bg-void: #050608;
+    --bg-surface: #0c0f16;
+    --bg-elevated: #121722;
+    --bg-card: #0f141e;
+    --text-primary: #f5f7fb;
+    --text-secondary: #b2bdd2;
+    --text-muted: #8b99b5;
+    --accent-cyan: #38bdf8;
+    --accent-gold: #f59e0b;
+    --accent-emerald: #34d399;
+    --line-soft: rgba(255, 255, 255, 0.08);
+    --line-accent: rgba(56, 189, 248, 0.28);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+  }
+
+  body.gg-about-fullpage {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    max-width: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 12% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 12%, rgba(245, 158, 11, 0.11), transparent 58%),
+      radial-gradient(ellipse 70% 55% at 50% 100%, rgba(52, 211, 153, 0.07), transparent 65%),
+      var(--bg-void);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.12rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-shell {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Full-Width Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    background: rgba(5, 6, 8, 0.86);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .topbar-inner {
+    width: 100%;
+    max-width: none;
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 37px;
+  }
+
+  .brand-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 14px var(--accent-cyan);
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  /* Full-Width Hero */
+  .hero-band {
+    width: 100%;
+    border-bottom: 1px solid var(--line-soft);
+    padding: 5rem 2.5rem 4.25rem;
+  }
+
+  .hero-inner {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.95fr);
+    gap: 2.5rem;
+    align-items: stretch;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.09);
+    border: 1px solid var(--line-accent);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-title {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, var(--accent-cyan), #93c5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-copy {
+    margin: 0 0 1.15rem;
+    color: var(--text-secondary);
+    font-size: 1.24rem;
+    max-width: none;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--line-accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  /* Ready Account + Warranty Spotlight Card */
+  .ready-card {
+    background: linear-gradient(165deg, rgba(56, 189, 248, 0.14), rgba(15, 20, 30, 0.96) 58%);
+    border: 1px solid var(--line-accent);
+    border-radius: 20px;
+    padding: 2.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .ready-pill {
+    align-self: flex-start;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.36);
+    padding: 0.38rem 0.85rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .ready-card h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.72rem;
+    line-height: 1.2;
+  }
+
+  .ready-card p {
+    margin: 0 0 1.25rem;
+    color: var(--text-secondary);
+    font-size: 1.14rem;
+  }
+
+  .ready-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+  }
+
+  .ready-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .ready-checks li::before {
+    content: "◆";
+    color: var(--accent-emerald);
+    font-size: 0.9rem;
+    margin-top: 0.38rem;
+    flex-shrink: 0;
+  }
+
+  /* Metrics Strip */
+  .metrics-band {
+    width: 100%;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 2.15rem 2.5rem;
+  }
+
+  .metrics-grid {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .metric-item {
+    padding: 0.5rem 0.85rem;
+    border-left: 2px solid var(--line-accent);
+  }
+
+  .metric-value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.15;
+  }
+
+  .metric-label {
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+  }
+
+  /* Sections */
+  .content-band {
+    width: 100%;
+    padding: 4.5rem 2.5rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .content-band.alt {
+    background: rgba(12, 15, 22, 0.72);
+  }
+
+  .band-inner {
+    width: 100%;
+    max-width: none;
+  }
+
+  .band-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .band-header h2 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3vw, 2.55rem);
+    letter-spacing: -0.02em;
+  }
+
+  .band-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.65rem;
+  }
+
+  .pillar-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    padding: 2rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-accent);
+  }
+
+  .pillar-num {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    letter-spacing: 0.11em;
+    margin-bottom: 0.75rem;
+  }
+
+  .pillar-card h3 {
+    margin: 0 0 0.65rem;
+    font-size: 1.4rem;
+  }
+
+  .pillar-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.13rem;
+  }
+
+  /* Comparison Table */
+  .compare-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    background: var(--bg-card);
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    text-align: left;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 1.3rem 1.6rem;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 1.12rem;
+  }
+
+  .compare-table th {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.02rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .compare-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .compare-table td {
+    color: var(--text-secondary);
+  }
+
+  .compare-table td strong {
+    color: var(--text-primary);
+  }
+
+  .tag-warranty {
+    display: inline-block;
+    padding: 0.34rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--accent-emerald);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+  }
+
+  .tag-terms {
+    display: inline-block;
+    padding: 0.34rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    background: rgba(245, 158, 11, 0.14);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  /* Process Steps */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .step-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    padding: 1.7rem;
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent-cyan);
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .step-card h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1.28rem;
+  }
+
+  .step-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  /* Full-Width CTA Footer Band */
+  .cta-band {
+    width: 100%;
+    padding: 4.25rem 2.5rem;
+    background: linear-gradient(180deg, rgba(15, 20, 30, 0.9), rgba(5, 6, 8, 1));
+  }
+
+  .cta-inner {
+    width: 100%;
+    max-width: none;
+    border: 1px solid var(--line-accent);
+    border-radius: 22px;
+    padding: 2.65rem;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(18, 23, 34, 0.95));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cta-inner h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  }
+
+  .cta-inner p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.16rem;
+  }
+
+  .site-footer {
+    margin-top: auto;
+    width: 100%;
+    border-top: 1px solid var(--line-soft);
+    padding: 1.7rem 2.5rem;
+    background: var(--bg-void);
+    color: var(--text-muted);
+    font-size: 1.06rem;
+  }
+
+  .footer-inner {
+    width: 100%;
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-inner,
+    .metrics-grid,
+    .pillars-grid,
+    .steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .topbar-inner,
+    .hero-band,
+    .metrics-band,
+    .content-band,
+    .cta-band,
+    .site-footer {
+      padding-left: 1.2rem;
+      padding-right: 1.2rem;
+    }
+
+    .hero-inner,
+    .metrics-grid,
+    .pillars-grid,
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+      gap: 1rem;
+    }
+  }
+</style>
+</head>
+
+<body class="gg-about-fullpage">
+<div class="page-shell">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="products.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>GG PREMIUM</span>
+      </a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="#ready-accounts">Ready Accounts</a>
+        <a href="#delivery-modes">Delivery Modes</a>
+        <a href="#how-it-works">How Ordering Works</a>
+        <a href="products.html">Catalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-band" id="ready-accounts">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">About GG PREMIUM • Full-Width Overview</span>
+        <h1 class="hero-title">Digital &amp; gaming access, <span>with warranty-backed ready accounts.</span></h1>
+        <p class="hero-copy">
+          GG PREMIUM is built to make AI subscriptions, creative suites, social boosts,
+          and game top-ups straightforward to compare and order. Every service page
+          follows one layout so you know the exact tier, login requirement, and coverage
+          before sending payment.
+        </p>
+        <p class="hero-copy">
+          A core part of what we offer is <strong>ready accounts that include warranty
+          coverage</strong> on supported products—ideal when you want immediate access
+          without waiting on invite cycles or complex setup.
+        </p>
+        <div class="hero-actions">
+          <a href="products.html" class="order-btn">Browse All Services</a>
+          <a href="#delivery-modes" class="btn-ghost">Compare Delivery &amp; Warranty</a>
+        </div>
+      </div>
+
+      <aside class="ready-card" aria-label="Ready Accounts With Warranty">
+        <div>
+          <span class="ready-pill">Warranty Included • Ready Acc</span>
+          <h2>Ready Accounts You Can Rely On</h2>
+          <p>
+            On eligible plans—including pre-provisioned tiers like ChatGPT Plus (Ready Acc)
+            and selected subscription options—we can provide ready accounts backed by
+            explicit warranty windows.
+          </p>
+          <ul class="ready-checks">
+            <li><strong>Immediate start:</strong> Pre-prepared accounts on supported tiers for faster onboarding.</li>
+            <li><strong>Stated warranty periods:</strong> Duration and replacement terms are clearly listed per card.</li>
+            <li><strong>Transparent exclusions:</strong> Any no-warranty, family, invite, or non-drop boost tier is labeled upfront.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="metrics-band" aria-label="Storefront Standards">
+    <div class="metrics-grid">
+      <div class="metric-item">
+        <div class="metric-value">Ready Acc</div>
+        <div class="metric-label">Warranty-backed accounts on supported tiers</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value">30+ Pages</div>
+        <div class="metric-label">AI, media, social, and game top-up catalog</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value">1 Modal</div>
+        <div class="metric-label">Unified Supabase order &amp; slip flow</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value">Upfront</div>
+        <div class="metric-label">Login, OTP, ID, and warranty rules shown</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-band" id="pillars">
+    <div class="band-inner">
+      <div class="band-header">
+        <h2>How We Run GG PREMIUM</h2>
+        <p>Practical fulfillment, clear boundaries, and consistent checkout data across every product.</p>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-num">01 / READY ACCOUNTS</div>
+          <h3>Warranty-Backed Ready Accounts</h3>
+          <p>
+            We supply ready accounts with warranty on supported products so buyers who
+            prefer turnkey access can start working right away with documented coverage.
+          </p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">02 / FLEXIBLE PROVISIONING</div>
+          <h3>Own Mail, Invite &amp; ID Top-Ups</h3>
+          <p>
+            Alongside ready accounts, we support Own Mail activations, invite plans,
+            account-login top-ups (with 2-step verification readiness), and ID/Server ID
+            game deliveries.
+          </p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">03 / HONEST POLICIES</div>
+          <h3>No Hidden Fine Print</h3>
+          <p>
+            Every package card carries its own warranty note—whether Full Warranty,
+            3-Month Warranty, one-time bonus limits, or no-warranty/non-drop disclaimers.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-band alt" id="delivery-modes">
+    <div class="band-inner">
+      <div class="band-header">
+        <h2>Delivery Modes &amp; Coverage Guide</h2>
+        <p>Check which fulfillment style matches your product before submitting your slip.</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Fulfillment Type</th>
+              <th>Best For</th>
+              <th>What You Provide</th>
+              <th>Coverage Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ready Account (Warranty)</strong></td>
+              <td>Fastest start on supported AI &amp; subscription plans</td>
+              <td>Order selection + payment slip</td>
+              <td><span class="tag-warranty">Warranty Included</span></td>
+            </tr>
+            <tr>
+              <td><strong>Own Mail / Official Tiers</strong></td>
+              <td>Keeping access tied to your personal email or plan rules</td>
+              <td>Email / plan details + payment slip</td>
+              <td><span class="tag-terms">Per-Tier Terms</span></td>
+            </tr>
+            <tr>
+              <td><strong>Game ID / Server Top-Ups</strong></td>
+              <td>MLBB Diamonds, Passes, PUBG Mobile UC &amp; Packs</td>
+              <td>User ID, Server ID or In-Game Name</td>
+              <td><span class="tag-terms">Per-Tier Terms</span></td>
+            </tr>
+            <tr>
+              <td><strong>Acc Login &amp; Boosts</strong></td>
+              <td>Robux/Plus login orders, TikTok Promote &amp; boosts</td>
+              <td>Credentials/OTP or Link + audience</td>
+              <td><span class="tag-terms">See Card Note</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-band" id="how-it-works">
+    <div class="band-inner">
+      <div class="band-header">
+        <h2>From Selection to Delivery</h2>
+        <p>Every button passes your exact product, plan, and price into the order system.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-badge">1</div>
+          <h3>Pick a Tier</h3>
+          <p>Choose a ready account with warranty, Own Mail plan, or top-up pack.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-badge">2</div>
+          <h3>Open Order Modal</h3>
+          <p>Confirm the pre-filled product, plan, and price inside the checkout flow.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-badge">3</div>
+          <h3>Submit Slip &amp; Info</h3>
+          <p>Attach your payment slip and share required IDs, links, or login steps.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-badge">4</div>
+          <h3>Fulfillment &amp; Support</h3>
+          <p>Receive your account or top-up under the warranty terms shown on the card.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-inner">
+      <div>
+        <h2>Need a ready account with warranty?</h2>
+        <p>Head back to the catalog to compare available plans and place your order.</p>
+      </div>
+      <a href="products.html" class="order-btn">Go To Catalog</a>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <span>GG PREMIUM • Ready accounts with warranty available on supported products</span>
+      <span>Verify exact warranty &amp; login rules on each product card before checkout</span>
+    </div>
+  </footer>
+
+</div>
+
+<script type="module" src="order-system.js"></script>
+</body>
+</html>
